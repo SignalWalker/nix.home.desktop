@@ -1,12 +1,13 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
   options = {
   };
   disabledModules = [ ];
-  imports = [ ];
+  imports = lib.listFilePaths ./explorer;
   config = {
     programs.app2unit.enable = true;
     home.packages = [
@@ -47,15 +48,15 @@
     };
     # this makes XDG use yazi as the file selector
     # NOTE :: the PATH line is a workaround for NixOS: https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser/issues/56#issuecomment-3697512117
-    xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
-      [filechooser]
-      cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
-      env=PATH="$PATH:/run/current-system/sw/bin"
-      create_help_file=1
-      default_dir=$HOME
-      open_mode=suggested
-      save_mode=suggested
-    '';
+    # xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+    #   [filechooser]
+    #   cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+    #   env=PATH="$PATH:/run/current-system/sw/bin"
+    #   create_help_file=1
+    #   default_dir=$HOME
+    #   open_mode=suggested
+    #   save_mode=suggested
+    # '';
     programs.yazi = {
       keymap = {
         mgr = {
