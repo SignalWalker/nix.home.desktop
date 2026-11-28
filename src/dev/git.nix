@@ -76,14 +76,6 @@ in
           '';
         };
         "merge-tool" = {
-          "kittydiff" = {
-            program = "kitten";
-            "diff-args" = [
-              "diff"
-              "$left"
-              "$right"
-            ];
-          };
           # from https://github.com/julienvincent/hunk.nvim#using-with-jujutsu
           "hunk" = {
             program = "nvim";

@@ -47,8 +47,6 @@ inputs:
       rose-pine-qt5ct = inputs.rose-pine-qt5ct;
     };
 
-    programs.yazi.package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
     programs.eww.package = inputs.eww.packages.${pkgs.stdenv.hostPlatform.system}.eww;
 
     # programs.quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;

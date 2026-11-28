@@ -33,20 +33,6 @@
         targets.neovim.enable = false;
       };
 
-      xdg.configFile."hypr/hyprqt6engine.conf" = {
-        text = lib.hm.generators.toHyprconf {
-          attrs = {
-            theme = {
-              color_scheme = "${inputs.rose-pine-qt5ct}/rose-pine.conf";
-              icon_theme = stylix.icons.dark;
-            };
-            misc = {
-
-            };
-          };
-        };
-      };
-
       gtk = {
         enable = true;
         gtk2 = {

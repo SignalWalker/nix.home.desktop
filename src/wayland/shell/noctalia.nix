@@ -11,7 +11,6 @@ in
   disabledModules = [ "programs/noctalia" ];
   imports = [ ];
   config = lib.mkIf noctalia.enable {
-    services.taskbar.enable = false;
     services.swayosd.enable = false;
     desktop.wayland.idle.enable = false;
     services.clipse.enable = false;
@@ -50,7 +49,7 @@ in
             format = "jxl";
             quality = 100;
             directory = "${config.xdg.userDirs.pictures}/screenshots";
-        };
+          };
           session = {
             actions = [
               {
@@ -139,7 +138,7 @@ in
           order = [ "main" ];
           "main" = {
             position = "right";
-            margin_edge = config.wayland.windowManager.hyprland.settings.general.gaps_out or 4;
+            margin_edge = 4;
             background_opacity = 0.8;
             auto_hide = true;
             reserve_space = false;
@@ -201,21 +200,21 @@ in
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} panel-toggle control-center system"];
+            args = [ "${msg} panel-toggle control-center system" ];
           };
         };
         brightnessDown = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} brightness-down"];
+            args = [ "${msg} brightness-down" ];
           };
         };
         brightnessUp = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} brightness-up"];
+            args = [ "${msg} brightness-up" ];
           };
         };
         launcherRun = {
@@ -350,28 +349,28 @@ in
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} screenshot-window"];
+            args = [ "${msg} screenshot-window" ];
           };
         };
         screenshotArea = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} screenshot-region"];
+            args = [ "${msg} screenshot-region" ];
           };
         };
         screenshotOutput = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} screenshot-fullscreen"];
+            args = [ "${msg} screenshot-fullscreen" ];
           };
         };
         screenshotAll = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = ["${msg} screenshot-fullscreen all"];
+            args = [ "${msg} screenshot-fullscreen all" ];
           };
         };
       };

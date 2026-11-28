@@ -5,28 +5,11 @@
 }:
 {
   config = {
-    services.clipse = {
-      enable = lib.mkDefault true;
-      systemdTarget = config.wayland.systemd.target;
-      imageDisplay = {
-        type = "kitty";
-      };
-    };
     desktop.keybinds = {
       clipboardHistoryShow = {
         modifiers = [ "Super" ];
         keysym = "V";
         description = "show clipboard history";
-        umbriel = {
-          enable = true;
-          action = lib.mkDefault "spawn";
-          args = lib.mkDefault [ "app2unit -s a -a clipse -- kitty --app-id=clipse clipse" ];
-        };
-        hypr = {
-          enable = true;
-          dispatcher = lib.mkDefault "exec_raw";
-          args = lib.mkDefault [ "app2unit -s a -a clipse -- kitty --app-id=clipse clipse" ];
-        };
       };
     };
   };

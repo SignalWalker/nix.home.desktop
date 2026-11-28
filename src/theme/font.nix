@@ -358,7 +358,6 @@ in
         #     FcMono = {spacing = "fontconfig-mono";};
         #     Term = {
         #       spacing = "term";
-        #       export-glyph-names = config.programs.kitty.enable;
         #     };
         #     Sans = {spacing = "quasi-proportional";};
         #     Slab = {

@@ -43,11 +43,6 @@
       url = "github:helix-editor/helix";
       flake = false;
     };
-    # terminal
-    kitty = {
-      url = "github:kovidgoyal/kitty";
-      flake = false;
-    };
     # shell
     fishDone = {
       url = "github:franciscolourenco/done";
@@ -98,11 +93,6 @@
     ashvim = {
       url = "github:signalwalker/cfg.neovim";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # file explorer
-    yazi = {
-      url = "github:sxyazi/yazi";
     };
 
     lan-mouse = {

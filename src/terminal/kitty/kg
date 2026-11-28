@@ -1,3 +1,0 @@
-#! /usr/bin/env sh
-
-exec kitty +kitten hyperlinked_grep "$@"

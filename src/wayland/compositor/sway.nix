@@ -22,7 +22,6 @@ in
       };
       config = {
         modifier = "Mod3";
-        terminal = "kitty";
       };
     };
   };
