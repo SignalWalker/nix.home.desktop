@@ -11,9 +11,20 @@ in
   disabledModules = [ "programs/noctalia" ];
   imports = [ ];
   config = lib.mkIf noctalia.enable {
-    services.swayosd.enable = false;
-    desktop.wayland.idle.enable = false;
-    services.clipse.enable = false;
+    assertions = [
+      {
+        assertion = noctalia.enable -> !config.services.swayosd.enable;
+        message = "noctalia osd conflicts with sway osd";
+      }
+      {
+        assertion = noctalia.enable -> !config.desktop.wayland.idle.enable;
+        message = "noctalia idle conflicts with custom idle";
+      }
+      {
+        assertion = noctalia.enable -> !config.services.clipse.enable;
+        message = "noctalia clipboard manager conflicts with clipse";
+      }
+    ];
 
     stylix.targets.noctalia.enable = false;
 
@@ -217,15 +228,10 @@ in
             args = [ "${msg} brightness-up" ];
           };
         };
-        launcherRun = {
+        launcherRunAlt = {
           umbriel = {
             enable = true;
             action = "spawn";
-            args = [ "${msg} panel-toggle launcher" ];
-          };
-          hypr = {
-            enable = true;
-            dispatcher = "exec_raw";
             args = [ "${msg} panel-toggle launcher" ];
           };
         };

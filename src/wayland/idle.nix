@@ -4,9 +4,7 @@
   lib,
   ...
 }:
-with builtins;
 let
-  std = pkgs.lib;
   wayland = config.desktop.wayland;
   idle = wayland.idle;
   swayidle = config.services.swayidle;
@@ -19,26 +17,30 @@ let
           ...
         }:
         {
-          options = with lib; {
-            timeout = mkOption {
-              type = types.int;
+          options =
+            let
+              inherit (lib) mkOption types;
+            in
+            {
+              timeout = mkOption {
+                type = types.int;
+              };
+              command = mkOption {
+                type = types.str;
+              };
+              resume = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+              };
+              __toString = mkOption {
+                type = types.raw;
+                readOnly = true;
+                default =
+                  self:
+                  "${toString self.timeout} ${lib.escapeShellArg self.command}"
+                  + (if self.resume != null then " resume ${lib.escapeShellArg self.resume}" else "");
+              };
             };
-            command = mkOption {
-              type = types.str;
-            };
-            resume = mkOption {
-              type = types.nullOr types.str;
-              default = null;
-            };
-            __toString = mkOption {
-              type = types.raw;
-              readOnly = true;
-              default =
-                self:
-                "${toString self.timeout} ${std.escapeShellArg self.command}"
-                + (if self.resume != null then " resume ${std.escapeShellArg self.resume}" else "");
-            };
-          };
         }
       )
     ];
@@ -53,8 +55,8 @@ let
         }:
         {
           options =
-            with lib;
             let
+              inherit (lib) mkOption types;
               mkEvent =
                 args:
                 mkOption (
@@ -86,29 +88,29 @@ let
                   let
                     evtsToStr =
                       event:
-                      assert isString event;
+                      assert builtins.isString event;
                       let
                         entries = self.${event};
                       in
-                      assert isList entries;
+                      assert builtins.isList entries;
                       if event == "timeout" then
-                        (foldl' (acc: tmt: acc + "\ntimeout ${toString tmt}") "" entries)
+                        (builtins.foldl' (acc: tmt: acc + "\ntimeout ${toString tmt}") "" entries)
                       else
-                        (foldl' (
+                        (builtins.foldl' (
                           acc: cmd:
-                          assert isString cmd;
-                          acc + "\n${event} ${std.escapeShellArg cmd}"
+                          assert builtins.isString cmd;
+                          acc + "\n${event} ${lib.escapeShellArg cmd}"
                         ) "" entries);
                   in
-                  foldl' (
+                  builtins.foldl' (
                     acc: event:
                     if (event == "idlehint") then
-                      acc + (std.optionalString (self.idlehint != null) "\nidlehint ${toString self.idlehint}")
+                      acc + (lib.optionalString (self.idlehint != null) "\nidlehint ${toString self.idlehint}")
                     else if event == "__toString" then
                       acc
                     else
                       acc + (evtsToStr event)
-                  ) "" (attrNames self);
+                  ) "" (builtins.attrNames self);
               };
             };
         }
@@ -117,15 +119,19 @@ let
   };
 in
 {
-  options.desktop.wayland.idle = with lib; {
-    enable = (mkEnableOption "wayland idle daemon") // {
-      default = false;
+  options.desktop.wayland.idle =
+    let
+      inherit (lib) mkOption mkEnableOption types;
+    in
+    {
+      enable = (mkEnableOption "wayland idle daemon") // {
+        default = false;
+      };
+      settings = mkOption {
+        type = swayidleSettingsModule;
+        default = { };
+      };
     };
-    settings = mkOption {
-      type = swayidleSettingsModule;
-      default = { };
-    };
-  };
   imports = [ ];
   config = lib.mkIf idle.enable {
     xdg.configFile."swayidle/config".text = toString idle.settings;

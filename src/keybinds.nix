@@ -169,6 +169,12 @@ in
     };
   };
   config = {
+    assertions = [
+      {
+        assertion = config.programs.app2unit.enable;
+        message = "keybinds require app2unit.enable";
+      }
+    ];
     programs.app2unit.enable = true;
     home.packages = [
       pkgs.playerctl
@@ -482,24 +488,23 @@ in
           };
         };
         # EDITOR
-        editorOpen =
-          {
-            modifiers = [ "CTRL" ];
-            keysym = "XF86Calculator";
-            description = "open editor";
-            umbriel = {
-              enable = true;
-              action = lib.mkDefault "spawn";
-              args = lib.mkDefault [ "emacs" ];
-            };
-            hypr = {
-              enable = true;
-              dispatcher = lib.mkDefault "exec_raw";
-              args = lib.mkDefault [
-                "emacs"
-              ];
-            };
+        editorOpen = {
+          modifiers = [ "CTRL" ];
+          keysym = "XF86Calculator";
+          description = "open editor";
+          umbriel = {
+            enable = true;
+            action = lib.mkDefault "spawn";
+            args = lib.mkDefault [ "emacs" ];
           };
+          hypr = {
+            enable = true;
+            dispatcher = lib.mkDefault "exec_raw";
+            args = lib.mkDefault [
+              "emacs"
+            ];
+          };
+        };
         # HACK :: framework keyboard doesn't have a calculator button; this is the gear button
         editorOpenAlt = {
           modifiers = [ "CTRL" ];

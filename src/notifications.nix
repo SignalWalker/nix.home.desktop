@@ -3,7 +3,6 @@
   ...
 }:
 {
-  imports = lib.listFilePaths ./notifications;
   config = {
     desktop.keybinds = {
       notificationsRestore = {

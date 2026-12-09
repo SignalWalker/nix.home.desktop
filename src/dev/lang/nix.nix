@@ -14,6 +14,5 @@
       pkgs.deploy-rs
       pkgs.nixfmt
     ];
-    programs.jq.enable = lib.mkDefault true;
   };
 }

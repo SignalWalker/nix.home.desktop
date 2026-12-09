@@ -14,34 +14,10 @@
     #   url = "git+https://git.ashwalker.net/ash/watch-battery";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
-    # wayland
-    yofi = {
-      type = "github";
-      owner = "l4l";
-      repo = "yofi";
-      ref = "0.2.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # quickshell = {
-    #   url = "github:quickshell-mirror/quickshell";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     ## wallpaper
     awww = {
       url = "git+https://codeberg.org/LGFae/awww";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # keyboard
-    # xremap = {
-    #   url = github:signalwalker/xremap;
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.alejandra.follows = "alejandra";
-    # };
-    # editor
-    helixSrc = {
-      # this is for the helix.desktop file
-      url = "github:helix-editor/helix";
-      flake = false;
     };
     # shell
     fishDone = {
@@ -70,15 +46,6 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    eww = {
-      url = "github:elkowar/eww";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
-    # shikane = {
-    #   url = "gitlab:w0lff/shikane";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     # DEV
     nix-direnv = {
@@ -95,38 +62,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lan-mouse = {
-      url = "github:feschber/lan-mouse";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixcord = {
-      url = "github:KaylorBen/nixcord";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # shell
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # app launcher
-    # FIX :: stop including elephant explicitly once the buildGoModules fix is released for real
-    elephant = {
-      url = "github:abenz1267/elephant";
-      inputs.nixpkgs.follows = "nixpkgs";
+    ## river
+    rhine = {
+      url = "git+https://codeberg.org/sivecano/rhine";
+      flake = false;
     };
-    walker = {
-      url = "github:abenz1267/walker";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.elephant.follows = "elephant";
-    };
-
-    # psysonic = {
-    #   url = "github:Psychotoxical/psysonic";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     pyproject = {
       url = "github:pyproject-nix/pyproject.nix";
@@ -161,6 +107,11 @@
           {
             formatter = pkgs.nixfmt;
             packages = {
+              rhine = (import ./pkg/rhine.nix) {
+                inherit (inputs.nixpkgs) lib;
+                inherit pkgs;
+                src = inputs.rhine;
+              };
               # why is it so hard to package python applications...
               wallmaster =
                 let

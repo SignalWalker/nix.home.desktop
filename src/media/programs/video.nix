@@ -17,11 +17,6 @@
         }
       );
     };
-
-    services.jellyfin-mpv-shim = {
-      enable = false;
-    };
-
   };
   meta = { };
 }

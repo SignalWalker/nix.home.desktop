@@ -66,10 +66,13 @@
 
             packages =
               let
-                crane = (inputs.crane.mkLib pkgs).overrideToolchain baseToolchain;
+                crane = ((inputs.crane.mkLib pkgs).overrideToolchain baseToolchain).overrideScope (
+                  final: prev: {
+                    stdenvSelector = makeStdenv;
+                  }
+                );
                 commonArgs = {
                   src = crane.cleanCargoSource (crane.path ./.);
-                  stdenv = makeStdenv;
                   strictDeps = true;
                   nativeBuildInputs = [ ];
                   buildInputs = [ ];
@@ -111,7 +114,7 @@
                     toolchain:
                     toolchain.default.override {
                       extensions = lib.lists.uniqueStrings (
-                        baseToolchain.extensions
+                        (baseToolchain.extensions or [ ])
                         ++ [
                           "rust-src"
                           "rust-analyzer"
@@ -130,6 +133,7 @@
                     pkgs.cargo-audit
                     pkgs.cargo-license
                     pkgs.cargo-dist
+                    pkgs.cargo-deny
 
                     pkgs.cargo-limit
                     pkgs.cargo-expand

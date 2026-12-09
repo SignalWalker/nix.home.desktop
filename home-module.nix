@@ -13,9 +13,6 @@ inputs:
 
     # inputs.watch-battery.homeManagerModules.default
     inputs.ashvim.homeManagerModules.default
-    inputs.lan-mouse.homeManagerModules.default
-    inputs.nixcord.homeModules.default
-    inputs.walker.homeManagerModules.default
     # inputs.stylix.homeModules.stylix
     ./home-manager.nix
   ]
@@ -28,7 +25,6 @@ inputs:
       source = ./assets/avatar.png;
     };
 
-    signal.desktop.editor.helix.src = inputs.helixSrc;
     programs.direnv.nix-direnv.package =
       inputs.nix-direnv.packages.${pkgs.stdenv.hostPlatform.system}.nix-direnv;
 
@@ -47,9 +43,7 @@ inputs:
       rose-pine-qt5ct = inputs.rose-pine-qt5ct;
     };
 
-    programs.eww.package = inputs.eww.packages.${pkgs.stdenv.hostPlatform.system}.eww;
-
-    # programs.quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    desktop.compositor.river.rhineSrc = inputs.rhine;
 
   };
 }
