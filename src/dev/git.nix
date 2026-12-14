@@ -57,7 +57,6 @@ in
           backend = "gpg";
         };
         "git" = {
-          "sign-on-push" = true;
           colocate = false;
         };
         "fsmonitor" = {
@@ -68,6 +67,7 @@ in
         };
         revsets = {
           "bookmark-advance-to" = "closest_pushable(@)";
+          "git-sign-on-push" = "~signed() & mine()";
         };
         "revset-aliases" = {
           # Closest revision that is mutable, described and either non-empty or a merge
