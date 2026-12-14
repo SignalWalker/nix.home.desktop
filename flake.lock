@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797215824,
+        "lastModified": 1797216039,
         "narHash": "sha256-4+713+0su1VbxOjKz19GBrZvs4kob/aQQaAwYoXF4co=",
         "owner": "signalwalker",
         "repo": "cfg.neovim",
-        "rev": "c634c079268284c380c3130b336f1d6905879852",
+        "rev": "13961d81b7fc18798406c656a6435c02c7b46723",
         "type": "github"
       },
       "original": {
