@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797216039,
-        "narHash": "sha256-4+713+0su1VbxOjKz19GBrZvs4kob/aQQaAwYoXF4co=",
+        "lastModified": 1797718430,
+        "narHash": "sha256-esYI/qqRc0Pl2DncLkUeeI04Vd9ZtkBc+zu4JHj4uuE=",
         "owner": "signalwalker",
         "repo": "cfg.neovim",
-        "rev": "13961d81b7fc18798406c656a6435c02c7b46723",
+        "rev": "2ae5a39ab08e8bb1e1b0ffd9e8a3009ceaaec3d5",
         "type": "github"
       },
       "original": {
@@ -317,11 +317,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797206559,
-        "narHash": "sha256-V58Cfk1zLl6cM/1fVMsQffF9zxWTW1N/c5cHWML5/1U=",
+        "lastModified": 1797638565,
+        "narHash": "sha256-wdMI/NoIWAL1HpnANVq340YNLuHgFk9qZ2KKDzAmNY4=",
         "owner": "nix-community",
         "repo": "neovim-nightly-overlay",
-        "rev": "45f0074c6090ce9037e06e377de0d5f74044cc0c",
+        "rev": "fcd136ab1c40c4730750f6318b07c40407f6c417",
         "type": "github"
       },
       "original": {
@@ -333,11 +333,11 @@
     "neovim-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797185822,
-        "narHash": "sha256-h8KlyyDQ+O7etZzyAmTmUEyIvdlJLCS/8NCkC9nRawc=",
+        "lastModified": 1797615338,
+        "narHash": "sha256-jIMbx5GlXFAkZm6VZxHkPf6cpVbL3x6/THc99NPd2hs=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "37e2ee4b26875d3327f0e232ac91d86fefa9b70e",
+        "rev": "feaccca8797199199ce4297a538e967578acbe91",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797024251,
-        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5845f98838c97f955775009bea141c8e442b692c",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797210107,
-        "narHash": "sha256-uu5kOpVL/OS31vIzvd5wbDvdzJjIDEBEzEYIvxVEez4=",
+        "lastModified": 1797701378,
+        "narHash": "sha256-uRSiE9Wiq96ihHJLEFt1CU5c9S8p/WbVr0NeP2k/U6g=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "a7117a5f49069c0f539a000b96eadbd76d655309",
+        "rev": "98966b3fbdb0e6938da824a3e90a8423441900a7",
         "type": "github"
       },
       "original": {
@@ -493,11 +493,11 @@
     "rhine": {
       "flake": false,
       "locked": {
-        "lastModified": 1797192449,
-        "narHash": "sha256-IdczuXPPlE7GkE+Js/N8OTssME+Fzpn9UKRspLoduow=",
+        "lastModified": 1797376656,
+        "narHash": "sha256-qt3QNk7CGFoRXJvobFYrKV8A0FMo5ZkHa2hcnpPzopU=",
         "ref": "refs/heads/main",
-        "rev": "3260f29abdfd1466682bd8a98b69aed7c4b44167",
-        "revCount": 417,
+        "rev": "95183d6f16526bd2327be49c73c310450361f8dd",
+        "revCount": 418,
         "type": "git",
         "url": "https://codeberg.org/sivecano/rhine"
       },
@@ -571,11 +571,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797176844,
-        "narHash": "sha256-1UCh4V8vr2l/OrYeVgwVdDHORYG0XsY0PHi1rqJRqpg=",
+        "lastModified": 1797666009,
+        "narHash": "sha256-gPhZtT84P9Pfr4iiGoQPn3jgxgXrdl/mejqc9wBjgiU=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "620b6d10bec8609fc1978eeab96076a56cbf8221",
+        "rev": "de366177c8e99842f0abb5cc74fcff8dadda5e9e",
         "type": "github"
       },
       "original": {
@@ -700,11 +700,11 @@
     "tokyonight": {
       "flake": false,
       "locked": {
-        "lastModified": 1797148826,
-        "narHash": "sha256-j8z5XEsnK8sGxwcMylE2VTs1dsX2N6BsI3z9Xsr1Z5w=",
+        "lastModified": 1797446450,
+        "narHash": "sha256-3ElLJIfDoV+/OwG+d/KGFOEiY2AfPm5X/7Rm3TwadUM=",
         "owner": "folke",
         "repo": "tokyonight.nvim",
-        "rev": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8",
+        "rev": "590951094a8f0b422b17c45788500fd719de86aa",
         "type": "github"
       },
       "original": {
