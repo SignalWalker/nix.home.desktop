@@ -607,7 +607,10 @@ in
             umbriel = {
               enable = true;
               action = lib.mkDefault "workspace-switch";
-              args = lib.mkDefault [ ws ];
+              args = lib.mkDefault [
+                "--index"
+                ws
+              ];
             };
             hypr = {
               enable = true;
@@ -629,7 +632,10 @@ in
             umbriel = {
               enable = true;
               action = lib.mkDefault "window-move-to-workspace";
-              args = lib.mkDefault [ ws ];
+              args = lib.mkDefault [
+                "--index"
+                ws
+              ];
             };
             hypr = {
               enable = true;

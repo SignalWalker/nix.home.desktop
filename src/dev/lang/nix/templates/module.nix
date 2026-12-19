@@ -5,7 +5,11 @@
   ...
 }:
 {
-  options = { };
+  options =
+    let
+      inherit (lib) types mkEnableOption mkOption;
+    in
+    { };
   disabledModules = [ ];
   imports = [ ];
   config = {
