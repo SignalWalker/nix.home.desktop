@@ -36,6 +36,9 @@
               "noctalia.toml"
             ];
           };
+          workspaces = {
+            back_and_forth = true;
+          };
           scratchpad = [
             {
               name = "terminal";

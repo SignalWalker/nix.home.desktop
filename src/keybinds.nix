@@ -410,48 +410,6 @@ in
             action = lib.mkDefault "workspace-set-layout";
             args = lib.mkDefault [ "toggle" ];
           };
-          hypr = {
-            enable = true;
-            dispatcher = {
-              expr = lib.mkLuaInline ''
-                function()
-                  local layouts     = { "scrolling", "dwindle", "master", "monocle" }
-                  local workspace   = hl.get_active_workspace()
-                  if hl.get_active_special_workspace() then
-                    workspace = hl.get_active_special_workspace()
-                  end
-
-                  local next_layout = "dwindle"
-
-                  if not workspace then
-                      return
-                  end
-
-                  for i = 1, #layouts do
-                      if layouts[i] == workspace.tiled_layout then
-                          local next_layout_idx = (i % #layouts) + 1
-                          next_layout = layouts[next_layout_idx]
-                          break
-                      end
-                  end
-
-                  local workspace_name = nil
-                  if workspace.special then
-                    workspace_name = tostring(workspace.name)
-                  else
-                    workspace_name = tostring(workspace.id)
-                  end
-
-                  hl.notification.create({
-                    text = "Cycling workspace " .. workspace_name .. " to layout " .. next_layout,
-                    duration = 1000,
-                  })
-
-                  hl.workspace_rule({ workspace = workspace_name, layout = next_layout })
-                end
-              '';
-            };
-          };
         };
         # TERMINAL
         terminalOpen = {
@@ -608,7 +566,7 @@ in
               enable = true;
               action = lib.mkDefault "workspace-switch";
               args = lib.mkDefault [
-                "--index"
+                "--create"
                 ws
               ];
             };
@@ -633,7 +591,7 @@ in
               enable = true;
               action = lib.mkDefault "window-move-to-workspace";
               args = lib.mkDefault [
-                "--index"
+                "--create"
                 ws
               ];
             };
